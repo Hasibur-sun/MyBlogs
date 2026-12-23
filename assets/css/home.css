@@ -1,0 +1,69 @@
+/* Homepage: a magazine rack. Each cover wears the look and font of its article. */
+*{box-sizing:border-box}
+body{margin:0;background:#cfe6e3;color:#0e3b3a;font:400 17px/1.55 var(--body)}
+html,body{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #0e3b3a;outline-offset:4px}
+.mast,main,.base{max-width:1240px;margin:0 auto;padding:0 36px}
+main{max-width:none;overflow-x:clip;padding:0 max(36px,calc(50vw - 584px))}
+.mast{display:flex;justify-content:space-between;align-items:center;padding-top:30px}
+.logo{display:flex;align-items:center;gap:.14em;font:800 clamp(46px,8vw,96px)/1 "Bricolage",sans-serif;letter-spacing:-.055em;text-decoration:none}
+.logo img{width:.74em;height:.74em}
+.out{font-weight:600}
+.lede{font:500 clamp(20px,2.3vw,27px)/1.35 var(--body);letter-spacing:-.015em;max-width:30em;margin:14px 0 54px;text-wrap:balance}
+
+.rack,.rack-empty{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rack li{position:relative;padding:0 15px 54px}
+/* the shelf runs behind the foot of every cover and off both edges of the screen */
+.rack li::before{content:"";position:absolute;left:-50vw;width:200vw;bottom:62px;height:20px;background:linear-gradient(#0b7a78 9px,#0f8f8c 0)}
+.cover{position:relative;z-index:1;display:flex;flex-direction:column;aspect-ratio:3/4;overflow:hidden;text-decoration:none;box-shadow:0 2px 0 #0e3b3a40,0 12px 18px -6px #0e3b3a66;transition:transform .18s;margin-bottom:26px}
+.cover:hover,.cover:focus-visible{transform:translateY(-12px)}
+.rack li::after{content:"";position:absolute;left:0;right:0;bottom:62px;height:11px;background:#0f8f8c;pointer-events:none;z-index:2}
+.slip{position:absolute;left:15px;bottom:14px;margin:0;font-size:15px;font-weight:600;z-index:1}
+.cover .title{font:var(--dw) calc(var(--t) * var(--ds))/1.04 var(--display);letter-spacing:var(--dl);text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;flex:none;padding-bottom:.08em}
+.cover .blurb{font:400 14px/1.4 var(--body);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;flex:none}
+.cover img{object-fit:cover;width:100%;min-height:0}
+
+.cover.look-scrapbook{--t:25px;color:#4b2540;padding:36px 20px 16px;gap:12px;background:radial-gradient(circle at 10px 5px,#8f86c4 9px,#5b2a4a 9.500px 11px,transparent 11.500px) 0 0/20px 18px repeat-x,repeating-linear-gradient(90deg,#f3bfc4 0 16px,#fbe6da 16px 32px)}
+.look-scrapbook .title{background:#d9777d;color:#fff8ec;border:2px dashed #fff3e2;outline:3px solid #5b2a4a;border-radius:14px;outline-offset:0;padding:10px 12px;text-align:center;text-shadow:0 1.500px 0 #5b2a4a;font-weight:700}
+.look-scrapbook img{flex:1;border:6px solid #fff;outline:2px solid #5b2a4a;transform:rotate(-1.500deg)}
+.look-scrapbook .blurb{background:#fbf1e3;padding:6px 10px;border-radius:8px}
+
+.cover.look-storybook{--t:30px;color:#fff;text-align:center;padding:30px 20px 0;background:linear-gradient(#223842a6,#22384240 55%,#0000),url(../img/valley.webp) 62% 0/auto 100%}
+.look-storybook .title{text-shadow:0 1px 12px #1c2a2e}
+.look-storybook img{width:58%;height:27%;margin:auto auto 16px;border:7px solid #a97f43;border-image:linear-gradient(135deg,#e3c280,#8b6530 30%,#d8b36c 55%,#7a5626 80%,#cfa75f) 1}
+.look-storybook .blurb{background:#f3f1e4;color:#2e2f26;margin:auto -20px 0;padding:14px 20px;font-style:italic;font-size:15px;-webkit-line-clamp:3}
+.look-storybook img+.blurb{margin-top:0}
+
+.cover.look-clean{--t:27px;background:#fff;color:#1d1d1f;text-align:center;padding:34px 22px 22px;gap:16px}
+.look-clean img{flex:1}
+.look-clean .blurb{color:#55555a}
+.look-clean .title:first-child:nth-last-child(2){margin:auto 0 0}
+.look-clean .title:nth-last-child(2)+.blurb{margin-bottom:auto}
+
+.cover.look-feature{--t:33px;background:#fff;color:#161616;text-align:center;padding:9px 9px 18px;border:9px solid #68777f;gap:12px;justify-content:center}
+.look-feature img{order:-1;flex:1}
+.look-feature .title{color:#7b7f81;line-height:.98}
+.look-feature .blurb{font-weight:700;padding:0 6px}
+
+.cover.look-editorial{--t:43px;background:#fff;color:#1b1b1b;padding:24px 18px 18px;gap:14px}
+.look-editorial .title{line-height:.9;text-align:center}
+.look-editorial img{flex:1}
+.look-editorial .blurb{text-align:center}
+
+.rack-empty{grid-template-columns:repeat(4,1fr);gap:0 30px;position:relative;padding:0 15px}
+.rack-empty::before{content:"";position:absolute;left:-50vw;width:200vw;bottom:-20px;height:20px;background:linear-gradient(#0b7a78 9px,#0f8f8c 0)}
+.rack-empty div{aspect-ratio:3/4;border:3px dashed #0b7a7873;border-bottom:0}
+.empty{margin:52px 0 0;font-size:19px}
+
+.faces{margin-top:60px}
+.faces h2{font:800 38px/1.1 "Bricolage",sans-serif;letter-spacing:-.03em;margin:0}
+.faces>p{margin:.3em 0 1.4em}
+.faces ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 40px}
+.faces b{display:block;font:var(--dw) calc(38px * var(--ds))/1.15 var(--display);letter-spacing:var(--dl)}
+.faces span{font:400 var(--fs)/1.45 var(--body)}
+.base{display:flex;justify-content:space-between;padding-top:90px;padding-bottom:34px;font-size:15px}
+@media(max-width:640px){.mast,main,.base{padding-left:18px;padding-right:18px}.lede{margin-bottom:34px}
+  .rack{grid-template-columns:minmax(0,340px);justify-content:center}.rack-empty{grid-template-columns:repeat(2,1fr);gap:0 18px}.rack-empty div:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){.cover{transition:none}}

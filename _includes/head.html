@@ -1,0 +1,22 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign page_title = page.title | default: site.title -%}
+{%- assign page_desc = page.summary | default: site.tagline -%}
+{%- if image contains "://" -%}{%- assign social = image -%}
+{%- elsif image -%}{%- assign social = image | prepend: site.url -%}
+{%- elsif look -%}{%- assign social = look | prepend: "/assets/og/" | append: ".jpg" | absolute_url -%}
+{%- else -%}{%- assign social = "/assets/og/home.jpg" | absolute_url -%}{%- endif %}
+<title>{{ page_title | escape }}{% if page.title %} | {{ site.title | escape }}{% endif %}</title>
+<meta name="description" content="{{ page_desc | strip_html | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:type" content="{% if look %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_desc | strip_html | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ social }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">

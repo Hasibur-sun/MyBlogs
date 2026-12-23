@@ -1,0 +1,46 @@
+/* Browsers only download the fonts a page actually uses. */
+@font-face{font-family:"Playfair";src:url(../fonts/playfair-display.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:"Playfair";src:url(../fonts/playfair-display-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Bodoni";src:url(../fonts/bodoni-moda.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2);font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(../fonts/schibsted-grotesk.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(../fonts/schibsted-grotesk-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Grandstander";src:url(../fonts/grandstander.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(../fonts/nunito.woff2);font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Nunito";src:url(../fonts/nunito-italic.woff2);font-weight:200 1000;font-style:italic;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../fonts/bricolage-grotesque.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:"Fell";src:url(../fonts/im-fell-double-pica-400.woff2);font-display:swap}
+@font-face{font-family:"Pinyon";src:url(../fonts/pinyon-script-400.woff2);font-display:swap}
+@font-face{font-family:"Garamond";src:url(../fonts/eb-garamond-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Garamond";src:url(../fonts/eb-garamond-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Garamond";src:url(../fonts/eb-garamond-400-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:"Special Elite";src:url(../fonts/special-elite-400.woff2);font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../fonts/courier-prime-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../fonts/courier-prime-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(../fonts/courier-prime-400-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:"Caveat";src:url(../fonts/caveat-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url(../fonts/caveat-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url(../fonts/patrick-hand-400.woff2);font-display:swap}
+@font-face{font-family:"VT323";src:url(../fonts/vt323-400.woff2);font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(../fonts/ibm-plex-sans-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(../fonts/ibm-plex-sans-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(../fonts/ibm-plex-sans-400-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../fonts/ibm-plex-mono-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(../fonts/ibm-plex-mono-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"STIX";src:url(../fonts/stix-two-text-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"STIX";src:url(../fonts/stix-two-text-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"STIX";src:url(../fonts/stix-two-text-400-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:"Doulaise";src:url(../fonts/monsieur-la-doulaise-400.woff2);font-display:swap}
+
+/* --display: title, --body: text, --script: signature
+   --ds: title size adjustment, --fs: text size, --dw: title weight, --dl: title letter spacing */
+.font-classic{--display:"Playfair",Georgia,serif;--body:"Newsreader",Georgia,serif;--script:"Doulaise",cursive;--ds:1;--fs:19px;--dw:450;--dl:-.012em;--ss:1}
+.font-elegant{--display:"Bodoni",Didot,serif;--body:"Newsreader",Georgia,serif;--script:"Doulaise",cursive;--ds:1.05;--fs:19px;--dw:480;--dl:-.045em;--ss:1}
+.font-newsprint{--display:"STIX","Times New Roman",serif;--body:"STIX","Times New Roman",serif;--script:"Doulaise",cursive;--ds:1.02;--fs:19px;--dw:700;--dl:-.025em;--ss:1}
+.font-romantic{--display:"Fell",Georgia,serif;--body:"Garamond",Georgia,serif;--script:"Pinyon",cursive;--ds:1.05;--fs:20px;--dw:400;--dl:0;--ss:.78}
+.font-modern{--display:"Schibsted",system-ui,sans-serif;--body:"Schibsted",system-ui,sans-serif;--script:"Schibsted",sans-serif;--ds:.9;--fs:17.5px;--dw:800;--dl:-.035em;--ss:.5}
+.font-playful{--display:"Grandstander",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;--script:"Caveat",cursive;--ds:.94;--fs:17.5px;--dw:700;--dl:-.01em;--ss:.72}
+.font-handwritten{--display:"Caveat",cursive;--body:"Patrick Hand",cursive;--script:"Caveat",cursive;--ds:1.2;--fs:21px;--dw:700;--dl:-.01em;--ss:.72}
+.font-typewriter{--display:"Special Elite","Courier New",monospace;--body:"Courier Prime","Courier New",monospace;--script:"Caveat",cursive;--ds:.84;--fs:18px;--dw:400;--dl:-.02em;--ss:.72}
+.font-techy{--display:"VT323","Courier New",monospace;--body:"Plex Sans",system-ui,sans-serif;--script:"VT323",monospace;--ds:1.22;--fs:17.5px;--dw:400;--dl:-.01em;--ss:.65}

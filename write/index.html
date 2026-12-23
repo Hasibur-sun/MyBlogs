@@ -1,0 +1,55 @@
+---
+permalink: /write/
+title: Write a post
+noindex: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+<link rel="stylesheet" href="{{ '/assets/css/write.css' | relative_url }}">
+</head>
+<body class="font-modern">
+<form class="desk" id="f" autocomplete="off">
+  <header><a href="{{ '/' | relative_url }}">{{ site.title }}</a><p id="saved" role="status"></p></header>
+
+  <fieldset class="looks"><legend>Look</legend>
+    {% for l in site.data.looks %}<label><input type="radio" name="look" value="{{ l.key }}" data-font="{{ l.font }}"{% if l.key == "clean" %} checked{% endif %}><span class="chip chip-{{ l.key }}" aria-hidden="true"><i></i></span>{{ l.name }}</label>
+    {% endfor %}
+  </fieldset>
+  <fieldset class="fonts"><legend>Font</legend>
+    {% for f in site.data.fonts %}<label class="font-{{ f.key }}"><input type="radio" name="font" value="{{ f.key }}"{% if f.key == "classic" %} checked{% endif %}><span>{{ f.name }}</span></label>
+    {% endfor %}
+  </fieldset>
+
+  <label class="row">Title<input name="title" required placeholder="What is this about?"></label>
+  <label class="row">Summary<input name="summary" placeholder="One line, shown under the title and in link previews"></label>
+  <label class="row">Tags<input name="tags" placeholder="gadgets, internet culture"></label>
+  <label class="row">Main picture<input name="image" placeholder="photo.jpg, or a full https:// address"></label>
+  <p class="hint">Using your own picture? <a href="https://github.com/{{ site.repo }}/upload/main/assets/img" target="_blank" rel="noopener">Upload it to GitHub</a> first, then type its file name here. It shows in this preview about a minute after uploading.</p>
+  <label class="row">Picture description<input name="image_alt" placeholder="For readers who can't see it"></label>
+
+  <div class="row"><label for="body">Article</label>
+    <div class="tools"><button type="button" data-w="## ">Heading</button><button type="button" data-w="**|**">Bold</button><button type="button" data-w="*|*">Italic</button><button type="button" data-w="> ">Quote</button><button type="button" data-w="- ">List</button><button type="button" data-w="[|](https://)">Link</button><button type="button" data-w="![|]({{ '/assets/img/' | relative_url }}photo.jpg)">Picture</button></div>
+    <textarea id="body" name="body" rows="18" placeholder="Start writing. Leave an empty line between paragraphs."></textarea></div>
+
+  <label class="row">Link name<input name="slug" placeholder="made from the title" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+  <p class="hint">Your link: <b id="link"></b></p>
+
+  <div class="go">
+    <button type="submit">Publish on GitHub</button>
+    <button type="button" id="copylink">Copy link</button>
+    <button type="button" id="copypost">Copy post text</button>
+  </div>
+  <p class="hint" id="note" role="status">Publish opens GitHub with the post filled in. Press the green Commit button there, and the link works about a minute later.</p>
+  <button type="button" class="clear" id="clear">Clear this draft</button>
+</form>
+<section class="view" aria-label="Preview">
+  <div class="sizes"><button type="button" aria-pressed="true" data-size="desktop">Desktop</button><button type="button" aria-pressed="false" data-size="phone">Phone</button></div>
+  <div class="stage"><iframe id="p" src="{{ '/write/preview/' | relative_url }}" title="Preview of your post"></iframe></div>
+</section>
+<script src="{{ '/assets/js/marked.js' | relative_url }}"></script>
+<script>const BLOG={base:{{ '/' | absolute_url | jsonify }},repo:{{ site.repo | jsonify }},img:{{ '/assets/img/' | relative_url | jsonify }},taken:["looks","write","assets"]};</script>
+<script src="{{ '/assets/js/write.js' | relative_url }}"></script>
+</body>
+</html>

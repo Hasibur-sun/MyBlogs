@@ -1,0 +1,20 @@
+- key: scrapbook
+  name: Scrapbook
+  font: playful
+  note: Fun, nostalgic or weird internet topics
+- key: storybook
+  name: Storybook
+  font: romantic
+  note: Long stories, like the history of a gadget
+- key: clean
+  name: Clean
+  font: classic
+  note: Everyday articles and explainers
+- key: feature
+  name: Feature
+  font: newsprint
+  note: Big trending stories and interviews
+- key: editorial
+  name: Editorial
+  font: elegant
+  note: Opinion pieces and monthly roundups

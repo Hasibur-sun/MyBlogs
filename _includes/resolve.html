@@ -1,0 +1,12 @@
+{%- comment -%} Works out look, font and image for a post, falling back safely when a name is misspelled. {%- endcomment -%}
+{%- assign look = include.post.look | default: "clean" | downcase | strip -%}
+{%- assign look_info = site.data.looks | where: "key", look | first -%}
+{%- unless look_info -%}{%- assign look = "clean" -%}{%- assign look_info = site.data.looks | where: "key", "clean" | first -%}{%- endunless -%}
+{%- assign font = include.post.font | default: look_info.font | downcase | strip -%}
+{%- assign font_info = site.data.fonts | where: "key", font | first -%}
+{%- unless font_info -%}{%- assign font = look_info.font -%}{%- endunless -%}
+{%- assign image = nil -%}
+{%- if include.post.image and include.post.image != "" -%}
+{%- if include.post.image contains "://" -%}{%- assign image = include.post.image -%}
+{%- else -%}{%- assign image = include.post.image | prepend: "/assets/img/" | relative_url -%}{%- endif -%}
+{%- endif -%}

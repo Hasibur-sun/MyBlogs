@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+</head>
+<body class="font-modern">
+<header class="mast">
+  <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/icon.svg' | relative_url }}" alt="" width="64" height="64">{{ site.title }}</a>
+  <a class="out" href="{{ site.portfolio }}">Portfolio</a>
+</header>
+<main>{{ content }}</main>
+<footer class="base"><p>Written by {{ site.author }}</p><p><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p></footer>
+</body>
+</html>

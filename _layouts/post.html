@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+{%- include resolve.html post=page -%}
+{% include head.html %}
+<link rel="stylesheet" href="{{ '/assets/css/post.css' | relative_url }}">
+{% for l in site.data.looks %}{% if page.preview or l.key == look %}<link rel="stylesheet" href="{{ l.key | prepend: '/assets/css/look-' | append: '.css' | relative_url }}">
+{% endif %}{% endfor %}
+</head>
+<body class="look-{{ look }} font-{{ font }}">
+<a class="skip" href="#text">Skip to the article</a>
+{%- capture lead -%}
+{%- if image or page.preview -%}
+<figure class="lead"{% unless image %} hidden{% endunless %}><img src="{{ image }}" alt="{{ page.image_alt | escape }}">{% if page.image_credit %}<figcaption>{{ page.image_credit | escape }}</figcaption>{% endif %}</figure>
+{%- endif -%}
+{%- endcapture %}
+<div class="frame">
+  <header class="top">
+    {% if page.preview or look == "scrapbook" %}{% include art-scrapbook.html %}{% endif %}
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav aria-label="Main"><a href="{{ '/' | relative_url }}">All articles</a> <a href="{{ site.portfolio }}">Portfolio</a></nav>
+  </header>
+
+  <div class="head">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="summary">{{ page.summary | escape }}</p>
+    <p class="meta"><time{% if page.date %} datetime="{{ page.date | date_to_xmlschema }}"{% endif %}>{{ page.date | default: site.time | date: "%-d %B %Y" }}</time> <span class="tags">{{ page.tags | join: ", " | escape }}</span></p>
+  </div>
+
+  {% if look != "editorial" or page.preview %}{{ lead }}{% endif %}
+
+  <main class="body" id="text">
+  {%- if look == "editorial" and image and page.preview != true -%}
+    {%- comment -%} Editorial: place the picture at the top of the second column of the opening section. {%- endcomment -%}
+    {%- assign parts = content | split: "<h2" -%}
+    {%- assign opening = parts | first -%}
+    {%- assign rest = content | remove_first: opening -%}
+    {%- assign paras = opening | split: "</p>" -%}
+    {%- assign words = opening | strip_html | number_of_words -%}
+    {%- assign cut = paras.size | times: 6 | divided_by: 10 -%}
+    {%- if cut < 1 or words < 170 or opening contains "<blockquote" or opening contains "<li" -%}
+      {{ opening }}{{ lead }}
+    {%- else -%}
+      {%- for p in paras -%}
+        {%- if forloop.index0 == cut -%}{{ lead }}{%- endif -%}
+        {{ p }}{% if p contains "<p" %}</p>{% endif %}
+      {%- endfor -%}
+    {%- endif -%}
+    {{ rest }}
+  {%- else -%}
+    {{ content }}
+  {%- endif -%}
+  </main>
+
+  <div class="end">
+    <p class="signoff">{{ site.signoff }} <span>{{ site.author }}</span></p>
+    <div class="share">
+      <p>Know someone who would like this?</p>
+      <button type="button" data-copy>Copy link</button>
+    </div>
+  </div>
+
+  <div class="sides">
+    <aside class="about"><h2>About</h2><p>{{ site.about }}</p><p><a href="{{ site.portfolio }}">See my portfolio</a></p></aside>
+    {%- assign others = site.posts | where_exp: "p", "p.url != page.url" -%}
+    {%- if page.sample -%}{%- assign others = site.samples | where_exp: "p", "p.url != page.url" -%}{%- endif -%}
+    {% if others.size > 0 %}<aside class="more"><h2>{% if page.sample %}Other looks{% else %}More articles{% endif %}</h2><ul>
+      {% for p in others limit: 4 %}<li><a href="{{ p.url | relative_url }}">{% if page.sample %}{{ p.look | capitalize }}{% else %}{{ p.title | escape }}{% endif %}</a></li>
+      {% endfor %}</ul></aside>{% endif %}
+  </div>
+
+  <footer class="foot"><p>{{ site.title }}, written by {{ site.author }}</p></footer>
+</div>
+<script>
+document.querySelector('[data-copy]').addEventListener('click',async e=>{
+  const b=e.currentTarget,u=document.querySelector('link[rel=canonical]').href;
+  try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}
+  catch{prompt('Copy this link:',u)}
+  setTimeout(()=>b.textContent='Copy link',2500);
+});
+</script>
+</body>
+</html>

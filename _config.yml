@@ -1,0 +1,30 @@
+# Change these four lines to rename the blog and describe yourself.
+title: Sunspot
+tagline: Tech stories, odd gadgets and internet things worth a closer look.
+author: Hasibur Rahman Sun
+about: CSE student who likes building things, breaking them, and going too deep into whatever catches my attention.
+
+signoff: Thanks for reading,
+portfolio: https://hasibur-sun.github.io/
+
+# Where the blog lives. Only change these if the repository is renamed.
+url: https://hasibur-sun.github.io
+baseurl: /MyBlogs
+repo: Hasibur-sun/MyBlogs
+
+permalink: /:title/
+timezone: Asia/Dhaka
+future: true
+
+collections:
+  samples:
+    output: true
+    permalink: /looks/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: samples }
+    values: { layout: post, noindex: true, sample: true }
+
+exclude: [README.md, docs]

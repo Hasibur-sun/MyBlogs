@@ -1,0 +1,13 @@
+---
+layout: site
+title: Looks and fonts
+permalink: /looks/
+noindex: true
+---
+<h1 class="lede">The same article in all five looks. Open one to see the full page.</h1>
+<ul class="rack">
+{% for l in site.data.looks %}{% assign s = site.samples | where: "look", l.key | first %}{% include cover.html post=s label=l.name %}{% endfor %}
+</ul>
+<section class="faces"><h2>Fonts</h2>
+<p>Any font works with any look.</p>
+<ul>{% for f in site.data.fonts %}<li class="font-{{ f.key }}"><b>{{ f.name }}</b><span>The disk went away and the picture stayed. Press it and your work is safe.</span></li>{% endfor %}</ul></section>

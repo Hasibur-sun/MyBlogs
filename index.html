@@ -1,0 +1,12 @@
+---
+layout: site
+---
+<h1 class="lede">{{ site.tagline }}</h1>
+{% if site.posts.size > 0 %}
+<ul class="rack">
+{% for p in site.posts %}{% include cover.html post=p %}{% endfor %}
+</ul>
+{% else %}
+<div class="rack-empty"><div></div><div></div><div></div><div></div></div>
+<p class="empty">The rack is empty for now. The first article will appear here.</p>
+{% endif %}
